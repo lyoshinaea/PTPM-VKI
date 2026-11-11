@@ -1,4 +1,3 @@
-
 import unittest
 from unittest.mock import Mock, patch
 
@@ -32,19 +31,9 @@ class TestIntegration(unittest.TestCase):
 
         result = self.controller.run()
 
-        self.assertEqual(
-            result,
-            "Тип треугольника: разносторонний"
-        )
-
-        self.assertEqual(
-            self.database.get_record(3, 4, 5),
-            ("разносторонний", None)
-        )
-
-        self.external_service.send_result.assert_called_once_with(
-            result
-        )
+        self.assertEqual(result,"Тип треугольника: разносторонний")
+        self.assertEqual(self.database.get_record(3, 4, 5),("разносторонний", None))
+        self.external_service.send_result.assert_called_once_with(result)
 
     def test_existing_triangle(self):
         self.user_interface.get_data.return_value = ("5", "5", "5")
@@ -60,10 +49,8 @@ class TestIntegration(unittest.TestCase):
 
             mock_calculate.assert_called_once()
 
-        self.assertEqual(
-            self.external_service.send_result.call_count,
-            2
-        )
+        self.assertEqual(self.external_service.send_result.call_count,2)
+
     def test_invalid_triangle(self):
         self.user_interface.get_data.return_value = ("1", "2", "10")
 
@@ -74,14 +61,9 @@ class TestIntegration(unittest.TestCase):
         record = self.database.get_record(1, 2, 10)
 
         self.assertIsNotNone(record)
-        self.assertEqual(
-            record[1],
-            "Треугольник не существует"
-        )
+        self.assertEqual(record[1],"Треугольник не существует")
 
-        self.external_service.send_result.assert_called_once_with(
-            result
-        )
+        self.external_service.send_result.assert_called_once_with(result)
 
 
 if __name__ == "__main__":
