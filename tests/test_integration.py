@@ -38,8 +38,7 @@ class TestIntegration(unittest.TestCase):
         )
 
         self.assertEqual(
-            self.database.get_record(3, 4, 5),
-            ("разносторонний", None)
+            self.database.get_record(3, 4, 5),("разносторонний", None)
         )
 
         self.external_service.send_result.assert_called_once_with(
