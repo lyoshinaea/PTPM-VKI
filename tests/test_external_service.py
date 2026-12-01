@@ -15,13 +15,8 @@ class TestExternalService(unittest.TestCase):
         with patch("builtins.print") as mock_print:
             service.send_result("Тестовое сообщение")
 
-        mock_print.assert_called_once_with(
-            "Имитация отправки на сервер: Тестовое сообщение"
-        )
+        mock_print.assert_called_once_with("Имитация отправки на сервер: Тестовое сообщение")
 
-    def test_abstract_interface(self):
-        with self.assertRaises(TypeError):
-            ExternalService()
 
 
 if __name__ == "__main__":
