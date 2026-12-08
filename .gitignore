@@ -1,0 +1,21 @@
+# Виртуальное окружение
+venv/
+.venv/
+
+# Кэш Python
+__pycache__/
+*.pyc
+
+# Базы данных
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Настройки среды разработки
+.vscode/
+.idea/
+
+# Результаты тестирования
+.coverage
+htmlcov/
